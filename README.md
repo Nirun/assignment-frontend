@@ -1,70 +1,198 @@
-# Getting Started with Create React App
+# Campaign Management System - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React-based frontend application for managing marketing campaigns with a beautiful ice blue glass morphism design. This application provides a complete user interface for campaign management including authentication, CRUD operations, and an elegant dashboard.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **🔐 Authentication System**: Secure login with JWT token-based authentication
+- **📊 Dashboard**: Comprehensive overview with campaign statistics and navigation
+- **📝 Campaign Management**: Full CRUD operations for campaigns
+  - Create new campaigns with rich content editor
+  - View campaigns in a responsive list with search and filter
+  - Edit existing campaigns with form pre-population
+  - Delete campaigns with confirmation
+- **🎨 Ice Blue Glass Morphism Theme**: Modern UI with frosted glass effects, backdrop blur, and gradient animations
+- **📱 Responsive Design**: Mobile-friendly layout with Ant Design components
+- **🌐 Environment Configuration**: Support for multiple deployment environments
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend Framework**: React 19.1.1
+- **UI Library**: Ant Design 5.27.3
+- **HTTP Client**: Axios 1.11.0
+- **Date Management**: Day.js 1.11.18
+- **Styling**: CSS3 with glass morphism effects, backdrop blur, and gradient animations
+- **Build Tool**: Create React App 5.0.1
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🎨 Design Features
 
-### `npm test`
+- **Ice Blue Color Palette**: Professional ice blue theme (#67e8f9, #22d3ee, #0891b2)
+- **Glass Morphism Effects**: Frosted glass components with backdrop blur
+- **Gradient Animations**: Smooth color transitions and hover effects
+- **Responsive Layout**: Sidebar navigation with collapsible mobile menu
+- **Modern Typography**: Custom gradient text effects and professional spacing
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📋 Prerequisites
 
-### `npm run build`
+- Node.js (version 14 or higher)
+- npm or yarn package manager
+- Backend API server running (see ../api directory)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Clone and Install Dependencies
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cd frontend
+npm install
+```
 
-### `npm run eject`
+### 2. Environment Configuration
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Create a `.env` file in the frontend directory:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```env
+REACT_APP_API_ENDPOINT=http://localhost:3001
+REACT_APP_APP_NAME=Campaign Management
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 3. Start Development Server
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+The application will open at [http://localhost:3000](http://localhost:3000)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔧 Available Scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Development
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner in interactive watch mode
 
-### Code Splitting
+### Production Builds
+- `npm run build` - Builds the app for production
+- `npm run build:prod` - Production build with production API endpoint
+- `npm run build:staging` - Staging build with staging API endpoint
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Environment-Specific Development
+- `npm run start:prod` - Start with production API endpoint
+- `npm run start:staging` - Start with staging API endpoint
 
-### Analyzing the Bundle Size
+## 📁 Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+src/
+├── components/           # React components
+│   ├── Login.js         # Authentication component
+│   ├── Dashboard.js     # Main dashboard layout
+│   ├── CampaignsList.js # Campaign listing and management
+│   └── AddCampaign.js   # Campaign creation and editing
+├── services/            # API services
+│   └── api.js          # Axios configuration and API calls
+├── config/             # Configuration files
+│   └── index.js        # Environment configuration
+├── App.js              # Main app component with theme configuration
+├── App.css             # Ice blue glass morphism styles
+├── index.css           # Global styles and gradients
+└── index.js            # Application entry point
+```
 
-### Making a Progressive Web App
+## 🔑 Authentication
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The application uses JWT token-based authentication:
 
-### Advanced Configuration
+1. **Login**: Navigate to login page and enter credentials
+2. **Token Storage**: JWT tokens are stored in localStorage
+3. **Auto-redirect**: Unauthenticated users are redirected to login
+4. **Token Refresh**: Automatic token validation and refresh
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📊 Campaign Features
 
-### Deployment
+### Campaign List
+- View all campaigns in a responsive table
+- Search campaigns by name or description
+- Filter by campaign status
+- Quick actions for edit and delete
+- Pagination for large datasets
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Add/Edit Campaign
+- Rich form with validation
+- Campaign content editor
+- Start and end date selection
+- Status management (Active, Inactive, Completed)
+- Form pre-population for editing
 
-### `npm run build` fails to minify
+### Campaign Data Structure
+```javascript
+{
+  id: "unique-id",
+  name: "Campaign Name",
+  description: "Campaign Description",
+  campaign_content: "Rich campaign content",
+  start_date: "2024-01-01",
+  end_date: "2024-01-31",
+  status: "Active"
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🎨 Theme Customization
+
+The application features a comprehensive ice blue theme with:
+
+- **Primary Colors**: Ice blue palette with professional gradients
+- **Glass Morphism**: Frosted glass effects with backdrop blur
+- **Animations**: Smooth transitions and hover effects
+- **Component Theming**: Consistent styling across all Ant Design components
+
+## 🌐 Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `REACT_APP_API_ENDPOINT` | Backend API URL | `http://localhost:3001` |
+| `REACT_APP_APP_NAME` | Application name | `Campaign Management` |
+
+## 🚀 Deployment
+
+### Development
+```bash
+npm start
+```
+
+### Production
+```bash
+npm run build:prod
+# Deploy the build/ directory to your web server
+```
+
+### Staging
+```bash
+npm run build:staging
+# Deploy to staging environment
+```
+
+## 🛠️ Development Notes
+
+- **API Integration**: All API calls are handled through the services layer
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Responsive Design**: Mobile-first approach with breakpoint considerations
+- **Performance**: Optimized builds with code splitting and lazy loading
+- **Accessibility**: ARIA labels and keyboard navigation support
+
+## 📱 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## 🤝 Contributing
+
+1. Follow the existing code style and component structure
+2. Ensure responsive design compatibility
+3. Test across different browsers and devices
+4. Maintain the ice blue theme consistency
+
+## 📄 License
+
+This project is part of a campaign management system demonstration.
